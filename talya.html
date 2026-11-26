@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наш уголок во Вселенной ✨</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(ellipse at top, #1a1a3e 0%, #0a0a1a 60%, #000 100%);
+    color: #e8e8f0;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  .stars {
+    position: fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 70% 60%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 40% 80%, #9df, transparent),
+      radial-gradient(1px 1px at 85% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 10% 70%, #fbf, transparent),
+      radial-gradient(2px 2px at 55% 45%, #fff, transparent);
+    background-size: 100% 100%;
+    animation: twinkle 4s infinite alternate;
+  }
+  @keyframes twinkle { from{opacity:.6} to{opacity:1} }
+
+  section { position:relative; z-index:1; padding: 80px 24px; max-width: 960px; margin: 0 auto; }
+
+  .hero { text-align:center; min-height: 90vh; display:flex; flex-direction:column;
+          justify-content:center; align-items:center; }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    background: linear-gradient(135deg, #7af, #b7f, #f7a);
+    -webkit-background-clip: text; background-clip:text; color:transparent;
+    margin-bottom: 20px;
+    text-shadow: 0 0 40px rgba(120,160,255,.3);
+  }
+  .hero p.sub { font-size: 1.1rem; color:#aab; margin-bottom: 40px; }
+
+  .timer { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+  .timer .unit {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(140,170,255,.25);
+    border-radius: 16px; padding: 18px 22px; min-width: 90px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 30px rgba(100,140,255,.15);
+  }
+  .timer .num { font-size: 2rem; font-weight:700; color:#9cf; display:block; }
+  .timer .lbl { font-size:.75rem; text-transform:uppercase; letter-spacing:2px; color:#889; }
+
+  h2 { font-size: clamp(1.6rem,4vw,2.2rem); text-align:center; margin-bottom: 48px;
+       color:#c9d6ff; }
+
+  /* НАШИ МОМЕНТЫ — текстовые карточки */
+  .moments { display:flex; flex-direction:column; gap:16px; }
+  .moment {
+    display:flex; gap:20px; align-items:flex-start;
+    padding:20px 24px; border-radius:16px;
+    background: rgba(255,255,255,.04);
+    border-left: 3px solid #7af;
+    transition: transform .25s, background .25s;
+  }
+  .moment:hover { transform: translateX(6px); background: rgba(120,150,255,.10); }
+  .moment .date {
+    flex-shrink:0; font-weight:700; color:#9cf; font-size:.95rem;
+    min-width:90px;
+  }
+  .moment .text { color:#cdd; line-height:1.6; }
+
+  /* 10 ПРИЧИН */
+  .reasons { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+  .flip { perspective:1000px; height:160px; cursor:pointer; }
+  .flip-inner { position:relative; width:100%; height:100%; transition: transform .6s;
+                transform-style: preserve-3d; }
+  .flip.open .flip-inner { transform: rotateY(180deg); }
+  .flip-face {
+    position:absolute; inset:0; backface-visibility:hidden;
+    border-radius:16px; display:flex; align-items:center; justify-content:center;
+    padding:16px; text-align:center; font-size:.95rem;
+    border:1px solid rgba(140,170,255,.3);
+  }
+  .flip-front { background: linear-gradient(135deg, rgba(60,80,160,.5), rgba(120,80,180,.4));
+                font-weight:600; color:#dde; }
+  .flip-back { background: rgba(20,25,50,.95); transform: rotateY(180deg); color:#bcd; }
+
+  /* ПЛЕЙЛИСТ */
+  .playlist { display:flex; flex-direction:column; gap:12px; }
+  .track {
+    display:flex; align-items:center; gap:16px; padding:14px 18px;
+    background: rgba(255,255,255,.04); border-radius:14px;
+    border:1px solid rgba(140,170,255,.15); text-decoration:none; color:inherit;
+    transition: background .2s;
+  }
+  .track:hover { background: rgba(120,150,255,.12); }
+  .track .ico { font-size:1.4rem; }
+  .track .info b { display:block; color:#cde; }
+  .track .info span { font-size:.85rem; color:#889; }
+
+  /* СЕКРЕТ */
+  .secret-box { text-align:center; margin-top:40px; }
+  .secret-box input {
+    padding:12px 16px; border-radius:12px; border:1px solid rgba(140,170,255,.3);
+    background: rgba(255,255,255,.05); color:#eef; font-size:1rem; width:min(280px,80%);
+    text-align:center; outline:none;
+  }
+  .secret-box input:focus { border-color:#8af; box-shadow:0 0 20px rgba(120,160,255,.4); }
+  .secret-box button {
+    margin-left:10px; padding:12px 22px; border:none; border-radius:12px; cursor:pointer;
+    background: linear-gradient(135deg,#6af,#a7f); color:#101; font-weight:700;
+  }
+  #secretMsg {
+    margin-top:28px; padding:28px; border-radius:20px;
+    background: rgba(255,255,255,.05); border:1px solid rgba(160,190,255,.3);
+    display:none; text-align:left; line-height:1.7; color:#dce;
+  }
+  #secretMsg.show { display:block; animation: fadeIn .6s; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(10px)} to{opacity:1} }
+
+  footer { text-align:center; padding:40px 20px; color:#556; font-size:.85rem; position:relative; z-index:1; }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>С 9 месяцами, любимая 💙</h1>
+  <p class="sub">Твой личный уголок в нашей Вселенной</p>
+  <div class="timer" id="timer">
+    <div class="unit"><span class="num" id="d">0</span><span class="lbl">дней</span></div>
+    <div class="unit"><span class="num" id="h">0</span><span class="lbl">часов</span></div>
+    <div class="unit"><span class="num" id="m">0</span><span class="lbl">минут</span></div>
+    <div class="unit"><span class="num" id="s">0</span><span class="lbl">секунд</span></div>
+  </div>
+</section>
+
+<!-- ВАЖНЫЕ ДАТЫ -->
+<section>
+  <h2>Наши важные даты 📅</h2>
+  <div class="moments">
+    <div class="moment">
+      <div class="date">27.02.2026</div>
+      <div class="text"><b>Начало отношений</b> — день, с которого всё по-настоящему началось.</div>
+    </div>
+    <div class="moment">
+      <div class="date">05.03.2026</div>
+      <div class="text"><b>Первый поцелуй</b> — момент, который я не забуду никогда.</div>
+    </div>
+    <div class="moment">
+      <div class="date">05.08</div>
+      <div class="text"><b>Твой день рождения</b> — самый тёплый день в году.</div>
+    </div>
+    <div class="moment">
+      <div class="date">05.04</div>
+      <div class="text"><b>Твой день рождения</b> (+доп.)</div>
+    </div>
+    <div class="moment">
+      <div class="date">26.01</div>
+      <div class="text"><b>Мой день рождения</b> — ты сделала его особенным.</div>
+    </div>
+    <div class="moment">
+      <div class="date">27.07.2026</div>
+      <div class="text"><b>Первый юбилей</b> — маленькая дата, большой смысл.</div>
+    </div>
+    <div class="moment">
+      <div class="date">27.12.2026</div>
+      <div class="text"><b>Второй юбилей</b> — ещё одна точка на нашей карте.</div>
+    </div>
+    <div class="moment">
+      <div class="date">22.11.2026</div>
+      <div class="text"><b>Ты сама знаешь</b>.</div>
+    </div>
+    <div class="moment">
+      <div class="date">27.02.2027</div>
+      <div class="text"><b>Предстоящая годовщина</b> — впереди ещё много «первых раз».</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ПРИЧИН -->
+<section>
+  <h2>10 причин, почему я тебя люблю 💫</h2>
+  <div class="reasons" id="reasons"></div>
+</section>
+
+<!-- ПЛЕЙЛИСТ -->
+<section>
+  <h2>Наш плейлист 🎧</h2>
+  <p style="text-align:center; color:#889; margin-bottom:28px; font-size:.9rem;">
+    Каждая песня — это ты. Нажми, чтобы открыть в Яндекс Музыке.
+  </p>
+  <div class="playlist">
+
+    <a class="track" href="https://music.yandex.ru/search?text=Сплин%20Маяк" target="_blank">
+      <span class="ico">🎵</span>
+      <div class="info"><b>Сплин — Маяк</b><span>Ты знаешь мою любовь к Маяковскому, к Васильеву и к тебе. Вопросы?</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Сплин%20Письмо" target="_blank">
+      <span class="ico">🎵</span>
+      <div class="info"><b>Сплин — Письмо</b><span>Не нуждается в объяснениях, не так ли?</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Arctic%20Monkeys%20505" target="_blank">
+      <span class="ico">🎶</span>
+      <div class="info"><b>Arctic Monkeys — 505</b><span>Я бы проехала 505 миль, чтобы увидеть тебя.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Arctic%20Monkeys%20Old%20Yellow%20Bricks" target="_blank">
+      <span class="ico">🎶</span>
+      <div class="info"><b>Arctic Monkeys — Old Yellow Bricks</b><span>Готовить печенья на кухне, обласканной нежно-желтым светом люстры.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=лампабикт%20Знаешь%20бриз" target="_blank">
+      <span class="ico">🌊</span>
+      <div class="info"><b>лампабикт — Знаешь, бриз</b><span>Ощущение пьяной эйфории, когда я иду домой истинно счастливая.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=лампабикт%20немерено" target="_blank">
+      <span class="ico">🌊</span>
+      <div class="info"><b>лампабикт — немерено</b><span>Именно столько места ты занимаешь во мне.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Adrianne%20Lenker%20forwards%20beckon%20rebound" target="_blank">
+      <span class="ico">🍃</span>
+      <div class="info"><b>Adrianne Lenker — forwards beckon rebound</b><span>Я больше не боюсь тебя.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Сурганова%20и%20Оркестр%20Белая" target="_blank">
+      <span class="ico">🤍</span>
+      <div class="info"><b>Сурганова и Оркестр — Белая</b><span>Чистая, как ты.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Сурганова%20и%20Оркестр%20Мураками" target="_blank">
+      <span class="ico">🤍</span>
+      <div class="info"><b>Сурганова и Оркестр — Мураками</b><span>Я хочу любить тебя руками.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Lana%20Del%20Rey%20Diet%20Mountain%20Dew" target="_blank">
+      <span class="ico">🥀</span>
+      <div class="info"><b>Lana Del Rey — Diet Mountain Dew</b><span>You not good for me (no!) but baby I want you I want you.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=passmurny%20Сердце" target="_blank">
+      <span class="ico">💙</span>
+      <div class="info"><b>passmurny — Сердце</b><span>Потому что оно теперь не только моё.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=The%20Drums%20Kiss%20Me%20Again" target="_blank">
+      <span class="ico">💋</span>
+      <div class="info"><b>The Drums — Kiss Me Again</b><span>Можно я тебя ещё раз поцелую?</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=The%20Drums%20Money" target="_blank">
+      <span class="ico">💋</span>
+      <div class="info"><b>The Drums — Money</b><span>Я бы купила тебе все, но у меня нет денег :D</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Щенки%20Спонсор%20твоей%20депрессии" target="_blank">
+      <span class="ico">⚡</span>
+      <div class="info"><b>Щенки — Спонсор твоей депрессии</b><span>Тоже не надо объяснять, да?</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Щенки%20Связаны" target="_blank">
+      <span class="ico">⚡</span>
+      <div class="info"><b>Щенки — Связаны</b><span>Потому что мы связаны. Крепко.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Ночные%20Снайперы%20Катастрофически" target="_blank">
+      <span class="ico">🌪️</span>
+      <div class="info"><b>Ночные Снайперы — Катастрофически</b><span>Декабрь и ощущение безысходности? В этом декабре я буду рядом.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Luvcat%20He's%20My%20Man" target="_blank">
+      <span class="ico">🐈‍⬛</span>
+      <div class="info"><b>Luvcat — He's My Man</b><span>Ты просто очень нежная.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Свидание%20Юные" target="_blank">
+      <span class="ico">🌱</span>
+      <div class="info"><b>Свидание — Юные</b><span>И любовь...</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Fallulah%20Give%20Us%20a%20Little%20Love" target="_blank">
+      <span class="ico">🌤️</span>
+      <div class="info"><b>Fallulah — Give Us a Little Love</b><span>Дай нам немного любви.</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Сироткин%20с%20самых%20высоких%20скал" target="_blank">
+      <span class="ico">🏔️</span>
+      <div class="info"><b>Сироткин — с самых высоких скал</b><span>Хочешь я прыгну в куртке и джинсках с самых высоких скал в океан?</span></div>
+    </a>
+
+    <a class="track" href="https://music.yandex.ru/search?text=Сироткин%20август" target="_blank">
+      <span class="ico">🌾</span>
+      <div class="info"><b>Сироткин — август</b><span>Однажды я проведу его с тобой.</span></div>
+    </a>
+
+  </div>
+</section>
+<!-- СЕКРЕТ -->
+<section>
+  <h2>У меня есть для тебя секрет 🔮</h2>
+  <div class="secret-box">
+    <p style="color:#889; margin-bottom:16px;">Введи дату нашего первого поцелуя (формат ГГГГ-ММ-ДД):</p>
+    <input id="secretInput" placeholder="0000-00-00" />
+    <button onclick="checkSecret()">Открыть</button>
+    <div id="secretMsg">
+      <p>Любимая,</p>
+      <p>эти 9 месяцев с тобой — лучшее, что случилось в моей жизни. Спасибо, что ты рядом, что смеёшься над моими шутками (даже над плохими), что веришь в меня и в мои успехи. Ты — мой самый главный мир, который я никогда не хочу потерять. Знаю, ты давно не получала писем от меня, но я все еще не могу писать, увы. Столько важного мне хотелось бы сказать тебе, уместить в жалких 33 буквах алфавита столько чувств... к человеку, чье имя стало для меня пиком интимности и нежности.</p>
+      <p style="margin-top:16px;">Я тебя очень люблю.</p>
+    </div>
+  </div>
+</section>
+
+<footer>Сделано с любовью, специально для тебя :D</footer>
+
+<script>
+  // === ТАЙМЕР ===
+  const startDate = new Date('2026-02-27T19:00:00'); // ЗАМЕНИ!
+
+  function updateTimer() {
+    const diff = Date.now() - startDate.getTime();
+    const s = Math.floor(diff/1000);
+    document.getElementById('d').textContent = Math.floor(s/86400);
+    document.getElementById('h').textContent = Math.floor(s%86400/3600);
+    document.getElementById('m').textContent = Math.floor(s%3600/60);
+    document.getElementById('s').textContent = s%60;
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  // === 10 ПРИЧИН ===
+  const reasons = [
+    "Голубые глаза, неимоверно красивые и глубокие",
+    "Твоя любовь к мелочам и деталям",
+    "Самые любимые ручки на свете, нежные и очень милые",
+    "Твой смех, даже над моими плохими шутками",
+    "Твои объятия, в которых можно позволить себе утопать ежедневно",
+    "Ты всегда честна со мной",
+    "Твоя забота, которую я замечаю",
+    "Ты веришь в меня больше, чем я сама",
+    "Стремление к преодалению трудностей",
+    "Потому что ты — это ты"
+  ];
+  const container = document.getElementById('reasons');
+  reasons.forEach((text, i) => {
+    const card = document.createElement('div');
+    card.className = 'flip';
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-face flip-front">${i+1} 💙</div>
+        <div class="flip-face flip-back">${text}</div>
+      </div>`;
+    card.addEventListener('click', () => card.classList.toggle('open'));
+    container.appendChild(card);
+  });
+
+  // === СЕКРЕТ ===
+  const SECRET_DATE = "2026-03-05"; // ЗАМЕНИ!
+  function checkSecret() {
+    const val = document.getElementById('secretInput').value.trim();
+    const msg = document.getElementById('secretMsg');
+    if (val === SECRET_DATE) {
+      msg.classList.add('show');
+    } else {
+      msg.classList.remove('show');
+      alert('Попробуй ещё раз. Подсказка: дата нашего первого поцелуя.');
+    }
+  }
+</script>
+</body>
+</html>
